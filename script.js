@@ -169,11 +169,10 @@ const HISTORIC_CHOICES = {
 const NODES = {
   "1": {
     id: "1",
-    title: "08:30–09:00 • Cavalry Contact at Prairie Grove Church",
+    title: "Cavalry Contact at Prairie Grove Church",
     body:
-      "Near <strong>Prairie Grove Church</strong>, Marmaduke’s cavalry drives Federal horse back across the <strong>Illinois River</strong>. " +
-      "Confederate infantry forms on the <strong>wooded ridge</strong> west of the river.",
-    phase: "08:30–09:00 • Contact at Prairie Grove Church",
+      "Near Prairie Grove Church, your cavalry runs into Federal cavalry. Decide how to proceed."
+    phase: "Contact at Prairie Grove Church",
     choices: [
       { id: "1A", label: "Hold the ridge; keep screens light",
         desc: "Conserve energy; slower intel; cohesion steadier.",
