@@ -105,8 +105,8 @@ function labelCasualties(val) {
 /* Morale & Cohesion degrade as casualties rise / supply falls */
 function effectiveMorale() {
   const base = clamp(state.morale, 0, 100);
-  const casualtyPenalty = Math.floor(state.casualties / 50);      // up to ~34 at 1700
-  const supplyPenalty   = Math.max(0, Math.floor((50 - state.supply) / 5)); // penalty if supply < 50
+  const casualtyPenalty = Math.floor(state.casualties / 50);
+  const supplyPenalty   = Math.max(0, Math.floor((50 - state.supply) / 5));
   return clamp(base - casualtyPenalty - supplyPenalty, 0, 100);
 }
 function labelMorale() {
@@ -120,8 +120,8 @@ function labelMorale() {
 
 function effectiveCohesion() {
   const base = clamp(state.cohesion, 0, 100);
-  const casualtyPenalty = Math.floor(state.casualties / 40);      // harsher on cohesion
-  const supplyPenalty   = Math.max(0, Math.floor((40 - state.supply) / 4)); // penalty if supply < 40
+  const casualtyPenalty = Math.floor(state.casualties / 40);
+  const supplyPenalty   = Math.max(0, Math.floor((40 - state.supply) / 4));
   return clamp(base - casualtyPenalty - supplyPenalty, 0, 100);
 }
 function labelCohesion() {
@@ -254,7 +254,7 @@ const NODES = {
       "Blunt's troops are advancing towards the western ridge. Decide how to proceed.",
     phase: "Late Afternoon",
     choices: [
-      { id: "6A", label: "Order a counterattack ",
+      { id: "6A", label: "Order a counterattack",
         desc: "Greater casualties; risk to supplies and morale",
         effects: s => { s.casualties += 260; s.cohesion -= 1; s.time -= 1; s.morale += 0; s.supply -= 12; } },
       { id: "6B", label: "Hold firm on the ridge",
@@ -296,7 +296,7 @@ function computeOutcome(s) {
 
 /* Reveal numbers only in Outcome */
 function showOutcome() {
-  state.supply = Math.min(state.supply, 25); // enforce low/gone by Decision 7
+  state.supply = Math.min(state.supply, 25);
   updateBars();
   confirmBtn.disabled = true;
 
@@ -322,66 +322,63 @@ function showOutcome() {
    Normalized 0–100 coords matched to historic base & ABT map.
    Decision 5 Union line is north (smaller Y) of ridge to reflect arrival north of the Confederate line. */
 const TROOP_LINES = {
-  "1": { // ridge + union cavalry screen
+  "1": {
     conf: [ [[18,60],[32,58],[45,58],[60,59],[78,62]] ],
     union: [ [[70,39],[76,38],[82,37]] ]
   },
-  "2": { // Herron across the river
+  "2": {
     conf: [ [[18,60],[32,58],[45,58],[60,59],[78,62]] ],
     union: [ [[62,44],[70,42],[78,40]] ]
   },
-  "3": { // first assault
+  "3": {
     conf: [ [[18,60],[32,58],[45,58],[60,59],[78,62]] ],
     union: [ [[55,60],[62,59],[70,58]] ]
   },
-  "4": { // counters & recoil
+  "4": {
     conf: [ [[20,60],[34,58],[48,57],[62,58],[78,62]] ],
     union: [ [[56,62],[63,61],[71,60]] ]
   },
-  "5": { // Blunt north of ridge + Herron opposite ridge
+  "5": {
     conf: [ [[20,60],[34,58],[48,57],[62,58],[78,62]] ],
     union: [
-      /* Blunt’s line north of ridge (smaller Y than ~58–62): */
       [[30,50],[40,52]],
-      /* Herron still opposite ridge near river */
       [[62,44],[70,42],[78,40]]
     ]
   },
-  "6": { // shortened line
+  "6": {
     conf: [ [[24,61],[46,59],[68,61]] ],
     union: [
-      [[30,50],[42,52]],                /* Blunt holds north flank */
-      [[58,60],[66,59],[74,58]]         /* Herron opposite ridge */
+      [[30,50],[42,52]],
+      [[58,60],[66,59],[74,58]]
     ]
   },
-  "7": { // withdrawal axis
+  "7": {
     conf: [ [[16,78],[12,88]] ],
     union: [
-      [[30,50],[42,52]],                /* Blunt north flank */
-      [[56,60],[66,59],[76,58]]         /* Union line holding ridge/prairie */
+      [[30,50],[42,52]],
+      [[56,60],[66,59],[76,58]]
     ]
   }
 };
 
 /* Apply small geometry nudges for some choices (visual variation only) */
 function adjustForChoice(phaseId, choiceId) {
-  const lines = JSON.parse(JSON.stringify(TROOP_LINES[phaseId])); // copy
+  const lines = JSON.parse(JSON.stringify(TROOP_LINES[phaseId]));
   if (!choiceId) return lines;
 
   if (phaseId === "5") {
-    if (choiceId === "5A") { // shift brigades left: pull conf arc slightly toward Borden area
+    if (choiceId === "5A") {
       lines.conf[0] = [[18,60],[30,59],[44,58],[60,59],[78,62]];
-      /* keep Blunt north of ridge */
       lines.union[0] = [[28,49],[40,51]];
-    } else if (choiceId === "5B") { // hold center: keep arc center-weighted
+    } else if (choiceId === "5B") {
       lines.conf[0] = [[22,61],[35,59],[48,58],[62,59],[78,62]];
       lines.union[0] = [[32,51],[44,53]];
     }
   }
   if (phaseId === "6") {
-    if (choiceId === "6A") { // shorten further
+    if (choiceId === "6A") {
       lines.conf[0] = [[26,62],[46,60],[66,61]];
-    } else if (choiceId === "6B") { // press locally mid
+    } else if (choiceId === "6B") {
       lines.conf[0] = [[24,61],[48,58],[68,61]];
     }
   }
@@ -416,11 +413,10 @@ function renderNode(nodeId) {
   outcomeBox.classList.add("hidden");
   confirmBtn.disabled = false;
 
-  sceneTitle.innerHTML = node.title;
-  sceneBody.innerHTML  = node.body;
+  sceneTitle.textContent = node.title;
+  sceneBody.textContent  = node.body;
   setPhase(node.phase);
 
-  // Build exactly two choices
   choiceList.replaceChildren();
   node.choices.forEach((ch, i) => {
     const wrap = document.createElement("div");
@@ -431,11 +427,14 @@ function renderNode(nodeId) {
     radio.type = "radio"; radio.name = "choice"; radio.id = ch.id; radio.value = ch.id;
     radio.setAttribute("aria-label", ch.label);
     if (i === 0) radio.checked = true;
+    radio.addEventListener("change", () => {
+      choiceList.querySelectorAll(".choice").forEach(c => c.classList.remove("selected"));
+      wrap.classList.add("selected");
+    });
 
     const title = document.createElement("h4");
     title.textContent = ch.label;
 
-    // Historic badge
     if (HISTORIC_CHOICES[nodeId] === ch.id) {
       const badge = document.createElement("span");
       badge.className = "badge historic";
@@ -445,7 +444,6 @@ function renderNode(nodeId) {
 
     const desc = document.createElement("p"); desc.textContent = ch.desc;
 
-    // Tap the whole card to select
     wrap.addEventListener("click", () => {
       radio.checked = true;
       choiceList.querySelectorAll(".choice").forEach(c => c.classList.remove("selected"));
@@ -458,12 +456,9 @@ function renderNode(nodeId) {
     choiceList.appendChild(wrap);
   });
 
-  // Draw troop lines for phase preview
   drawTroopLines(nodeId);
-
   updateBars();
   focusSceneTitle();
-  routeTag.classList.add("hidden");
 }
 
 function getCheckedChoiceId() {
@@ -473,20 +468,18 @@ function getCheckedChoiceId() {
 function applyChoice(choiceId) {
   const nodeId = currentNodeId();
   const node   = NODES[nodeId];
+  if (!node) return;
   const choice = node.choices.find(c => c.id === choiceId);
   if (!choice) return;
 
-  // Apply effects
   choice.effects(state);
 
-  // Clamp
   state.supply     = clamp(state.supply, 0, 100);
   state.morale     = clamp(state.morale, 0, 100);
   state.cohesion   = clamp(state.cohesion, 0, 100);
   state.casualties = Math.max(0, state.casualties);
   state.time       = clamp(state.time, 0, 12);
 
-  // Historic vs alternate banner
   const isHistoric = HISTORIC_CHOICES[nodeId] === choiceId;
   if (isHistoric) {
     state.historicCount++;
@@ -497,15 +490,14 @@ function applyChoice(choiceId) {
     routeTag.classList.remove("historic","hidden"); routeTag.classList.add("alt");
   }
 
-  // Draw lines reflecting this choice
   drawTroopLines(nodeId, choiceId);
 
-  // Advance
   state.path.push(choiceId);
   const nextId = node.next;
   if (nextId === "END") {
-    state.supply = Math.min(state.supply, 25); // force low/gone by Decision 7
+    state.supply = Math.min(state.supply, 25);
     showOutcome();
+    setCurrentNode("END");
   } else {
     state.step++;
     setCurrentNode(nextId);
@@ -530,6 +522,9 @@ function resetScenario() {
     casualties: 0, step: 1, path: [], phases: [], historicCount: 0
   });
   setCurrentNode("1");
+  routeTag.textContent = "";
+  routeTag.classList.remove("historic", "alt");
+  routeTag.classList.add("hidden");
   outcomeBox.classList.add("hidden");
   renderNode("1");
   history.replaceState(null, "", location.pathname);
