@@ -171,7 +171,7 @@ const NODES = {
     id: "1",
     title: "Arranging the Men",
     body:
-      "You suspect that you will engage with Blunt's troops soon. Decide how to arrange your units."
+      "You suspect that you will engage with Blunt's troops soon. Decide how to arrange your units.",
     phase: "Setting Up",
     choices: [
       { id: "1A", label: "Split your forces and send your largest division to wait for Blunt",
@@ -201,7 +201,7 @@ const NODES = {
   },
   "3": {
     id: "3",
-    title: "First Assualt on the Ridge",
+    title: "First Assault on the Ridge",
     body:
       "Herron has ordered two regiments up the ridge to dislodge your army. Decide how to proceed",
     phase: "First Assault",
@@ -258,7 +258,7 @@ const NODES = {
         desc: "Greater casualties; risk to supplies and morale",
         effects: s => { s.casualties += 260; s.cohesion -= 1; s.time -= 1; s.morale += 0; s.supply -= 12; } },
       { id: "6B", label: "Hold firm on the ridge",
-        desc: "Fewer casaulties; risk to general strategy",
+        desc: "Fewer casualties; risk to general strategy",
         effects: s => { s.casualties += 160; s.morale += 3; s.cohesion += 4; s.time -= 0; s.supply -= 10; } }
     ],
     next: "7"
