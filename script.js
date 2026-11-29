@@ -169,113 +169,113 @@ const HISTORIC_CHOICES = {
 const NODES = {
   "1": {
     id: "1",
-    title: "Cavalry Contact at Prairie Grove Church",
+    title: "Arranging the Men",
     body:
-      "Near Prairie Grove Church, your cavalry runs into Federal cavalry. Decide how to proceed."
-    phase: "Contact at Prairie Grove Church",
+      "You suspect that you will engage with Blunt's troops soon. Decide how to arrange your units."
+    phase: "Setting Up",
     choices: [
-      { id: "1A", label: "Hold the ridge; keep screens light",
-        desc: "Conserve energy; slower intel; cohesion steadier.",
-        effects: s => { s.time -= 0; s.cohesion += 3; s.morale += 1; s.supply -= 2; s.casualties += 60; } },
-      { id: "1B", label: "Push the screens forward",
-        desc: "Better eyes; risk cohesion and tempo.",
-        effects: s => { s.time -= 1; s.cohesion -= 4; s.morale += 1; s.supply -= 4; s.casualties += 140; } }
+      { id: "1A", label: "Split your forces and send your largest division to wait for Blunt",
+        desc: "Worsened general strategy; fewer initial strategy",
+        effects: s => { s.time -= 0; s.cohesion += 2; s.morale += 1; s.supply -= 2; s.casualties += 70; } },
+      { id: "1B", label: "Split your forces and send a smaller force to wait for Blunt",
+        desc: "Better general strategy; greater initial casualties",
+        effects: s => { s.time -= 1; s.cohesion += 2; s.morale += 1; s.supply -= 2; s.casualties += 120; } }
     ],
     next: "2"
   },
   "2": {
     id: "2",
-    title: "10:00–11:00 • Herron’s Artillery at the Illinois River",
+    title: "Herron Arrives",
     body:
-      "Herron reaches the <strong>Illinois River</strong> and positions artillery to duel your guns on the ridge.",
-    phase: "10:00–11:00 • Artillery Duel across the Illinois",
+      "Herron's Divisions have reached the Illinois River; and there is no sign of Blunt. Decide how to proceed.",
+    phase: "Herron's Arrival",
     choices: [
-      { id: "2A", label: "Spread batteries along the crest",
-        desc: "Broader coverage; less massed fire.",
-        effects: s => { s.morale += 2; s.time -= 1; s.casualties += 160; s.supply -= 6; } },
-      { id: "2B", label: "Concentrate guns for counterbattery",
-        desc: "Stronger massed fire; higher exposure per unit.",
-        effects: s => { s.morale += 3; s.time -= 1; s.casualties += 220; s.supply -= 8; } }
+      { id: "2A", label: "Keep your forces along the ridgeline and have artillery open fire",
+        desc: "Much fewer casualties; risk your supplies",
+        effects: s => { s.morale += 3; s.time -= 1; s.casualties += 60; s.supply -= 6; } },
+      { id: "2B", label: "Send some infantry down the ridge",
+        desc: "Greater casualties; less risk to your supplies",
+        effects: s => { s.morale += 3; s.time -= 1; s.casualties += 120; s.supply -= 4; } }
     ],
     next: "3"
   },
   "3": {
     id: "3",
-    title: "~13:00 • First Federal Assault up the Ridge",
+    title: "First Assualt on the Ridge",
     body:
-      "Around <strong>1:00 p.m.</strong>, Herron’s infantry attacks up the <strong>Prairie Grove ridge</strong> and is repulsed.",
-    phase: "~13:00 • First Assault Repulsed",
+      "Herron has ordered two regiments up the ridge to dislodge your army. Decide how to proceed",
+    phase: "First Assault",
     choices: [
-      { id: "3A", label: "Commit reserves to thicken the line",
-        desc: "Higher cohesion; more losses; tempo slows.",
-        effects: s => { s.cohesion += 6; s.time -= 1; s.casualties += 280; s.morale += 2; s.supply -= 6; } },
-      { id: "3B", label: "Conserve ammo; hold positions",
-        desc: "Lower losses now; cohesion drifts.",
-        effects: s => { s.casualties += 160; s.cohesion -= 4; s.morale += 1; s.supply -= 3; } }
+      { id: "3A", label: "Reinforce your troops with another regiment",
+        desc: "Higher potential casualties; better chance at success",
+        effects: s => { s.cohesion -= 3; s.time -= 1; s.casualties += 250; s.morale += 2; s.supply -= 6; } },
+      { id: "3B", label: "Hold your lines and fight them as they come",
+        desc: "Fewer potential casualties; greater risk to strategy",
+        effects: s => { s.casualties += 200; s.cohesion -= 2; s.morale += 1; s.supply -= 3; } }
     ],
     next: "4"
   },
   "4": {
     id: "4",
-    title: "~14:00–15:00 • Second Push & Confederate Counters",
+    title: "Second Assault on the Ridge",
     body:
-      "A second Federal push climbs the slope; your counterattacks bite but meet canister.",
-    phase: "~14:00–15:00 • Second Push & Counters on the Ridge",
+      "Herron has sent a second assault on the ridge. Your army has held their ground thus far. Decide how to proceed.",
+    phase: "Second Assault",
     choices: [
-      { id: "4A", label: "Limited counter; restore the line",
-        desc: "Cohesion steadies; fewer losses.",
-        effects: s => { s.cohesion += 4; s.casualties += 200; s.morale += 2; s.time -= 0; s.supply -= 5; } },
-      { id: "4B", label: "Drive harder to exploit",
-        desc: "Greater shock; higher casualties; tempo cost.",
-        effects: s => { s.cohesion -= 2; s.casualties += 320; s.morale += 3; s.time -= 1; s.supply -= 8; } }
+      { id: "4A", label: "Hold your lines",
+        desc: "Much fewer casualties; no chance at tactical success",
+        effects: s => { s.cohesion += 2; s.casualties += 200; s.morale -= 2; s.time -= 0; s.supply -= 5; } },
+      { id: "4B", label: "Chase the Federals down the ridge into the prairie",
+        desc: "Much greater casualties; chance at tactical success",
+        effects: s => { s.cohesion -= 2; s.casualties += 320; s.morale += 0; s.time -= 1; s.supply -= 8; } }
     ],
     next: "5"
   },
   "5": {
     id: "5",
-    title: "~15:00–16:00 • Blunt Arrives North of the Ridge (Borden House)",
+    title: "Blunt's Arrival",
     body:
-      "Blunt’s men arrive <strong>north</strong> of your ridge near the <strong>Borden House &amp; Orchard</strong> area. Decide how to respond.",
-    phase: "~15:00–16:00 • Blunt’s Flank Pressure North of Ridge",
+      "Blunt's Divisions have now arrived on the field and are preparing to move. Decide how to proceed.",
+    phase: "Blunt Arrives",
     choices: [
-      { id: "5A", label: "Shift brigades to the left",
-        desc: "Blunt checked; center thins.",
-        effects: s => { s.cohesion += 2; s.casualties += 220; s.morale += 1; s.time -= 0; s.supply -= 7; } },
-      { id: "5B", label: "Hold center; accept pressure left",
-        desc: "Center steady; losses rise on the flank.",
+      { id: "5A", label: "Order your western flank reinforced",
+        desc: "Checks Blunt's divisions; risk of becoming overwhelmed",
+        effects: s => { s.cohesion += 2; s.casualties += 240; s.morale += 1; s.time -= 0; s.supply -= 7; } },
+      { id: "5B", label: "Hold your lines and wait for Blunt to move",
+        desc: "Blunt's forces unchecked; less risk of being overwhelmed",
         effects: s => { s.cohesion += 1; s.casualties += 320; s.morale += 0; s.time -= 0; s.supply -= 5; } }
     ],
     next: "6"
   },
   "6": {
     id: "6",
-    title: "Late Afternoon • Ammunition Running Low",
+    title: "Battle with Blunt",
     body:
-      "Reports of dwindling rounds; decide whether to husband ammunition or press locally.",
-    phase: "Late Afternoon • Ammunition Low",
+      "Blunt's troops are advancing towards the western ridge. Decide how to proceed.",
+    phase: "Late Afternoon",
     choices: [
-      { id: "6A", label: "Husband ammunition; shorten the line",
-        desc: "Lower immediate losses; cohesion improves; tempo slows.",
-        effects: s => { s.casualties += 160; s.cohesion += 4; s.time -= 1; s.morale += 1; s.supply -= 10; } },
-      { id: "6B", label: "Press with bayonet where possible",
-        desc: "Higher losses; morale uptick; cohesion variable.",
-        effects: s => { s.casualties += 260; s.morale += 3; s.cohesion -= 1; s.time -= 0; s.supply -= 12; } }
+      { id: "6A", label: "Order a counterattack ",
+        desc: "Greater casualties; risk to supplies and morale",
+        effects: s => { s.casualties += 260; s.cohesion -= 1; s.time -= 1; s.morale += 0; s.supply -= 12; } },
+      { id: "6B", label: "Hold firm on the ridge",
+        desc: "Fewer casaulties; risk to general strategy",
+        effects: s => { s.casualties += 160; s.morale += 3; s.cohesion += 4; s.time -= 0; s.supply -= 10; } }
     ],
     next: "7"
   },
   "7": {
     id: "7",
-    title: "After Dusk • Withdrawal Decision",
+    title: "Nightfall",
     body:
-      "Darkness settles. Withdraw toward Van Buren or hold the ridge overnight.",
-    phase: "After Dusk • Night Withdrawal Decision",
+      "Darkness falls over the field. Decide how to proceed.",
+    phase: "Nightfall",
     choices: [
-      { id: "7A", label: "Withdraw toward Van Buren",
-        desc: "Avoid isolation; concede field; preserve force.",
-        effects: s => { s.time -= 0; s.morale -= 1; s.cohesion += 2; s.casualties += 100; s.supply -= 5; } },
+      { id: "7A", label: "Withdraw towards Van Buren",
+        desc: "Preserve your forces.",
+        effects: s => { s.time -= 0; s.morale -= 4; s.cohesion -= 2; s.casualties += 100; s.supply -= 5; } },
       { id: "7B", label: "Hold the ridge overnight",
-        desc: "Risk isolation; morale steadies; supply remains critical.",
-        effects: s => { s.time -= 0; s.morale += 1; s.supply -= 8; s.casualties += 160; } }
+        desc: "Critical risk to supplies",
+        effects: s => { s.time -= 0; s.morale += 1; s.supply -= 10; s.casualties += 200; } }
     ],
     next: "END"
   }
